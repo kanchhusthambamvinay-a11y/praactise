@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Debug Supabase</title>
+    <!-- Use the same script tag as admin-dashboard.html -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+
+<body>
+    <h1>Debug Output</h1>
+    <pre id="output"></pre>
+    <script>
+        const out = document.getElementById('output');
+        function log(msg) {
+            out.textContent += msg + '\n';
+            console.log(msg);
+        }
+
+        log("Checking window.supabase...");
+        if (window.supabase) {
+            log("window.supabase exists type: " + typeof window.supabase);
+            if (window.supabase.createClient) {
+                log("window.supabase.createClient exists");
+
+                try {
+                    const client = window.supabase.createClient('https://example.com', 'key');
+                    log("Client created successfully");
+                } catch (e) {
+                    log("Error creating client: " + e.message);
+                }
+
+            } else {
+                log("window.supabase.createClient MISSING");
+                log("Keys in window.supabase: " + Object.keys(window.supabase).join(', '));
+            }
+        } else {
+            log("window.supabase is UNDEFINED");
+        }
+    </script>
+</body>
+
+</html>

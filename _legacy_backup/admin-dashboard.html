@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>LearnLab — Admin Dashboard</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Load Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <!-- Load Marked (Preview) -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+
+    <header class="guides-header">
+        <div class="container flex-between" style="padding: 0.5rem 2rem;">
+            <h2>Admin Dashboard</h2>
+            <button id="logoutBtn" class="btn btn-danger"
+                style="font-size: 0.9rem; padding: 0.5rem 1rem;">Logout</button>
+        </div>
+    </header>
+
+    <div class="container fade-in">
+
+        <div class="card" style="margin-bottom: 3rem;">
+            <h2 style="border-bottom: 1px solid #eee; padding-bottom: 1rem; margin-bottom: 1.5rem;">✍️ Create New Guide
+            </h2>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 1rem;">
+                <div>
+                    <label style="display:block; margin-bottom: 0.5rem; font-weight: 500;">Title</label>
+                    <input id="guideTitle" type="text" placeholder="Enter guide title...">
+                </div>
+                <div>
+                    <label style="display:block; margin-bottom: 0.5rem; font-weight: 500;">Cover Image</label>
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <input type="file" id="imageUpload" accept="image/*" style="margin-bottom: 0;">
+                        <span id="uploadStatus" style="font-size: 0.85rem; color: var(--text-muted);"></span>
+                    </div>
+                </div>
+            </div>
+
+            <label style="display:block; margin-bottom: 0.5rem; font-weight: 500;">Content (Markdown)</label>
+            <textarea id="guideContent" rows="12" placeholder="# Start typing your guide here..."></textarea>
+
+            <div style="text-align: right;">
+                <button id="addGuideBtn" class="btn">Publish Guide</button>
+            </div>
+        </div>
+
+        <h2 style="margin-bottom: 1.5rem;">📚 Manage Guides</h2>
+        <div id="guidesList" class="grid-auto">
+            <div class="card" style="text-align: center; color: var(--text-muted);">Loading guides...</div>
+        </div>
+
+    </div>
+
+    <script src="js/supabase.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+
+</body>
+
+</html>
